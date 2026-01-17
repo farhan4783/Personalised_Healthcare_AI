@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Healthcare System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .form-input, .form-select {
+            @apply w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-600">Your Personalized Health Plan</h1>
+            <p class="text-lg text-gray-600 mt-2">Answer a few questions to generate a health plan tailored just for
+                you.</p>
+        </header>
+
+        <!-- Input Form (HTML is unchanged) -->
+        <form id="health-form" class="bg-white p-6 md:p-8 rounded-xl shadow-lg space-y-6">
+            <fieldset class="border-t pt-6 border-gray-200">
+                <legend class="text-xl font-semibold text-gray-700 mb-4">1. Basic Information</legend>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="birth_year" class="font-medium">Birth Year</label>
+                        <input type="number" id="birth_year" class="form-input" placeholder="e.g., 1990" required>
+                    </div>
+                    <div>
+                        <label for="gender" class="font-medium">Gender</label>
+                        <select id="gender" class="form-select" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="height_cm" class="font-medium">Height (in cm)</label>
+                        <input type="number" id="height_cm" class="form-input" placeholder="e.g., 175" required>
+                    </div>
+                    <div>
+                        <label for="weight_kg" class="font-medium">Weight (in kg)</label>
+                        <input type="number" id="weight_kg" class="form-input" placeholder="e.g., 70" required>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="border-t pt-6 border-gray-200">
+                <legend class="text-xl font-semibold text-gray-700 mb-4">2. Lifestyle Habits</legend>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="activity_level" class="font-medium">Daily Activity Level</label>
+                        <select id="activity_level" class="form-select" required>
+                            <option value="sedentary">Sedentary</option>
+                            <option value="lightly active">Lightly Active</option>
+                            <option value="moderately active">Moderately Active</option>
+                            <option value="very active">Very Active</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sleep_hours" class="font-medium">Average Sleep per Night (hours)</label>
+                        <input type="number" id="sleep_hours" class="form-input" placeholder="e.g., 7" required>
+                    </div>
+                    <div>
+                        <label for="stress_level" class="font-medium">General Stress Level</label>
+                        <select id="stress_level" class="form-select" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-medium">Do you smoke?</label>
+                        <div class="flex items-center space-x-4 mt-2">
+                            <label><input type="radio" name="is_smoker" value="yes" class="mr-2">Yes</label>
+                            <label><input type="radio" name="is_smoker" value="no" class="mr-2" checked>No</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="border-t pt-6 border-gray-200">
+                <legend class="text-xl font-semibold text-gray-700 mb-4">3. Medical History</legend>
+                <div class="space-y-2">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="has_diabetes" class="h-5 w-5">
+                        <span class="ml-3">Diabetes</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="has_hypertension" class="h-5 w-5">
+                        <span class="ml-3">Hypertension</span>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="text-center pt-6">
+                <button type="submit" id="submit-button"
+                    class="w-full md:w-auto bg-blue-600 text-white font-bold py-3 px-12 rounded-lg hover:bg-blue-700">
+                    Generate My Health Plan
+                </button>
+                <div id="loader" class="hidden"></div>
+            </div>
+        </form>
+
+        <!-- Results Section -->
+        <div id="results-section" class="mt-12 hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Your Personalized Recommendations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div id="fitness-plan" class="bg-white p-6 rounded-xl shadow-lg"></div>
+                <div id="dietary-advice" class="bg-white p-6 rounded-xl shadow-lg"></div>
+                <div id="preventive-screenings" class="bg-white p-6 rounded-xl shadow-lg"></div>
+                <div id="lifestyle-advice" class="bg-white p-6 rounded-xl shadow-lg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- UPDATED SCRIPT TO CALL THE PYTHON BACKEND ---
+
+        document.getElementById('health-form').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const submitButton = document.getElementById('submit-button');
+            const loader = document.getElementById('loader');
+
+            // Show loader and hide button
+            submitButton.classList.add('hidden');
+            loader.classList.remove('hidden');
+            loader.classList.add('loader');
+
+            // 1. Collect data from the form
+            const userProfile = {
+                birth_year: parseInt(document.getElementById('birth_year').value),
+                gender: document.getElementById('gender').value,
+                height_m: parseFloat(document.getElementById('height_cm').value) / 100,
+                weight_kg: parseFloat(document.getElementById('weight_kg').value),
+                activity_level: document.getElementById('activity_level').value,
+                medical_history: {
+                    has_diabetes: document.getElementById('has_diabetes').checked,
+                    has_hypertension: document.getElementById('has_hypertension').checked,
+                },
+                lifestyle: {
+                    is_smoker: document.querySelector('input[name="is_smoker"]:checked').value === 'yes',
+                    sleep_hours: parseInt(document.getElementById('sleep_hours').value),
+                    stress_level: document.getElementById('stress_level').value,
+                }
+            };
+
+            try {
+                // 2. Send data to the Flask backend using fetch()
+                const response = await fetch('http://127.0.0.1:5000/generate-plan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userProfile),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                // 3. Get the recommendations from the backend's response
+                const recommendations = await response.json();
+
+                // 4. Display the recommendations
+                displayRecommendations(recommendations);
+
+            } catch (error) {
+                console.error("Error fetching recommendations:", error);
+                alert("Could not connect to the recommendation service. Please ensure the Python server is running.");
+            } finally {
+                // Hide loader and show button again
+                loader.classList.add('hidden');
+                loader.classList.remove('loader');
+                submitButton.classList.remove('hidden');
+            }
+        });
+
+        function displayRecommendations(recommendations) {
+            const resultsSection = document.getElementById('results-section');
+            resultsSection.classList.remove('hidden');
+            resultsSection.classList.add('fade-in');
+
+            const icons = {
+                "Fitness Plan": '🏃‍♂️',
+                "Dietary Advice": '🥗',
+                "Preventive Screenings": '💊',
+                "Lifestyle Advice": '😴'
+            };
+
+            for (const category in recommendations) {
+                const containerId = category.toLowerCase().replace(/ /g, '-');
+                const container = document.getElementById(containerId);
+                let content = `<h3 class="text-2xl font-bold mb-4 text-blue-600">${icons[category]} ${category}</h3><ul class="space-y-3 list-disc list-inside text-gray-600">`;
+                recommendations[category].forEach(rec => {
+                    content += `<li>${rec}</li>`;
+                });
+                content += '</ul>';
+                container.innerHTML = content;
+            }
+
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+
+</html>
