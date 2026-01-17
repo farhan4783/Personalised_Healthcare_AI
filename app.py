@@ -62,15 +62,20 @@ def generate_llm_recommendations(profile, age, bmi):
     Based on this complete profile, provide a personalized health plan.
     Your response MUST be a valid JSON object, with no extra text before or after the JSON.
     The JSON object must have exactly these four keys: "Fitness Plan", "Dietary Advice", "Preventive Screenings", "Lifestyle Advice".
-    Each key should have a value that is an array of strings, where each string is a specific, actionable recommendation.
-    Make the advice detailed, empathetic, and encouraging. Explain the 'why' behind your recommendations.
-
+    Each key should have a value that is an array of strings. 
+    
+    IMPORTANT FORMATTING RULES:
+    1. Each string in the array should be a single, standalone piece of advice.
+    2. Do NOT use Markdown (no bolding **, no headers #). Keep the text plain and clean.
+    3. Start each item with an action verb if possible.
+    4. Keep each item concise (under 20 words).
+    
     Example format:
     {{
-        "Fitness Plan": ["Based on your BMI, focus on low-impact cardio like swimming...", "Incorporate strength training twice a week..."],
-        "Dietary Advice": ["Since you have hypertension, it's crucial to limit sodium..."],
-        "Preventive Screenings": ["At your age, it is recommended to discuss..."],
-        "Lifestyle Advice": ["Getting only a few hours of sleep can impact your health..."]
+        "Fitness Plan": ["Walk 30 minutes daily to improve cardiovascular health.", "Perform bodyweight squats 3 times a week."],
+        "Dietary Advice": ["Reduce sodium intake to manage hypertension.", "Increase water consumption to 3 liters daily."],
+        "Preventive Screenings": ["Schedule an annual physical exam.", "Monitor blood pressure weekly."],
+        "Lifestyle Advice": ["Establish a consistent sleep schedule.", "Practice deep breathing for stress management."]
     }}
     """
 
